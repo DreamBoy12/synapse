@@ -1,0 +1,51 @@
+{
+  "name": "web-to-feishu-clipper",
+  "displayName": "AI 知识库剪藏助手",
+  "version": "1.0.0",
+  "description": "BYOK AI-driven web clipper to Feishu knowledge base",
+  "author": "",
+  "scripts": {
+    "dev": "plasmo dev",
+    "build": "plasmo build",
+    "package": "plasmo package",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.5.0",
+    "@parcel/watcher-darwin-arm64": "^2.5.6",
+    "@plasmohq/messaging": "^0.6.0",
+    "@plasmohq/storage": "^1.9.0",
+    "lucide-react": "^0.300.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sharp": "^0.34.5",
+    "turndown": "^7.1.2",
+    "turndown-plugin-gfm": "^1.0.2"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.258",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/turndown": "^5.0.4",
+    "autoprefixer": "^10.4.0",
+    "plasmo": "^0.89.2",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.3.0"
+  },
+  "manifest": {
+    "permissions": [
+      "activeTab",
+      "storage",
+      "scripting",
+      "alarms",
+      "tabs",
+      "identity"
+    ],
+    "host_permissions": [
+      "https://*.feishu.cn/*",
+      "https://open.feishu.cn/*",
+      "https://*/"
+    ]
+  }
+}

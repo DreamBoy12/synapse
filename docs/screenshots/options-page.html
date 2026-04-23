@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>Options Preview</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --bg:#f4efe7;
+    --panel:rgba(255,248,241,.92);
+    --soft:rgba(255,255,255,.56);
+    --line:rgba(79,54,33,.12);
+    --text:#1f1a17;
+    --sub:#6c5c4e;
+    --faint:#9b8b7c;
+    --accent:#c96b3b;
+    --accent-deep:#a95228;
+    --success:#2b7a54;
+    --danger:#ba4c41;
+    --shadow:0 18px 50px rgba(62,41,24,.12);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at top left, rgba(201,107,59,.16), transparent 28%),
+      radial-gradient(circle at top right, rgba(84,115,173,.12), transparent 26%),
+      linear-gradient(180deg, #f7f1e8 0%, #f3ece2 54%, #efe6dc 100%);
+  }
+  .shell{max-width:1380px;margin:0 auto;padding:32px 24px 48px}
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(18px);
+  }
+  .soft{
+    background:linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.46));
+    border:1px solid rgba(110,84,64,.08);
+  }
+  .input{
+    width:100%;padding:14px 18px;border-radius:18px;
+    border:1px solid rgba(110,84,64,.14);background:rgba(255,255,255,.66);
+    color:var(--text);outline:none
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+    font-size:12px;font-weight:700
+  }
+  .chip-accent{background:rgba(201,107,59,.1);color:var(--accent-deep)}
+  .chip-success{background:rgba(43,122,84,.1);color:var(--success)}
+  .chip-danger{background:rgba(186,76,65,.1);color:var(--danger)}
+  .primary{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 20px;border:none;border-radius:18px;color:#fff8f4;font-weight:700;
+    background:linear-gradient(135deg, #c96b3b 0%, #a95228 100%);
+    box-shadow:0 16px 28px rgba(169,82,40,.28)
+  }
+  .secondary{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:12px 18px;border-radius:18px;border:1px solid var(--line);
+    background:rgba(255,255,255,.5);font-weight:600
+  }
+</style>
+</head>
+<body>
+  <main class="shell">
+    <section class="panel rounded-[32px] overflow-hidden p-8">
+      <div class="grid grid-cols-[1.25fr_0.75fr] gap-8">
+        <div>
+          <p class="text-[12px] tracking-[0.28em] uppercase font-semibold text-[color:var(--faint)]">Extension Control Center</p>
+          <h1 class="mt-3 text-6xl leading-[0.95] font-semibold tracking-[-0.04em]">让剪藏配置像工作台一样清晰、可靠、可维护。</h1>
+          <p class="mt-4 max-w-3xl text-[17px] leading-8 text-[color:var(--sub)]">这里统一管理大模型、飞书连接、目标知识库和解析策略。整体布局按“先连接、再落库、再优化行为”的顺序组织，减少配置时的来回跳转。</p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <div class="soft rounded-full px-4 py-3 flex items-center gap-3">
+              <div class="h-9 w-9 rounded-full bg-[rgba(201,107,59,.12)]"></div>
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-[color:var(--faint)]">LLM</p>
+                <p class="text-sm font-semibold">deepseek-chat</p>
+              </div>
+            </div>
+            <div class="soft rounded-full px-4 py-3 flex items-center gap-3">
+              <div class="h-9 w-9 rounded-full bg-[rgba(201,107,59,.12)]"></div>
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-[color:var(--faint)]">目标文件夹</p>
+                <p class="text-sm font-semibold">3 个</p>
+              </div>
+            </div>
+            <div class="soft rounded-full px-4 py-3 flex items-center gap-3">
+              <div class="h-9 w-9 rounded-full bg-[rgba(201,107,59,.12)]"></div>
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-[color:var(--faint)]">默认收件箱</p>
+                <p class="text-sm font-semibold">已配置</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="soft rounded-[28px] p-5">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-[12px] tracking-[0.28em] uppercase font-semibold text-[color:var(--faint)]">Quick Guide</p>
+              <p class="mt-3 text-lg font-semibold">先完成连接，再做路由与兜底。</p>
+            </div>
+            <span class="chip chip-accent">BYOK Ready</span>
+          </div>
+          <div class="mt-5 space-y-3">
+            <div class="soft rounded-3xl px-4 py-4 flex items-start justify-between gap-4">
+              <div><p class="text-sm font-semibold">1. 连接模型</p><p class="mt-1 text-sm leading-6 text-[color:var(--sub)]">填入 OpenAI Compatible 接口、密钥和模型名称。</p></div>
+              <span class="text-[color:var(--faint)]">›</span>
+            </div>
+            <div class="soft rounded-3xl px-4 py-4 flex items-start justify-between gap-4">
+              <div><p class="text-sm font-semibold">2. 连接飞书</p><p class="mt-1 text-sm leading-6 text-[color:var(--sub)]">配置 App ID、App Secret 和默认收件箱 Token。</p></div>
+              <span class="text-[color:var(--faint)]">›</span>
+            </div>
+            <div class="soft rounded-3xl px-4 py-4 flex items-start justify-between gap-4">
+              <div><p class="text-sm font-semibold">3. 设定收纳规则</p><p class="mt-1 text-sm leading-6 text-[color:var(--sub)]">添加常用目标文件夹，再选择需要的解析兜底策略。</p></div>
+              <span class="text-[color:var(--faint)]">›</span>
+            </div>
+          </div>
+          <div class="mt-5 flex items-center gap-3">
+            <button class="primary">保存全部配置</button>
+            <span class="chip chip-success">配置已保存</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-6 grid grid-cols-[1.08fr_0.92fr] gap-6">
+      <div class="space-y-6">
+        <section class="panel rounded-[28px] p-6">
+          <div class="flex items-start gap-4">
+            <div class="h-12 w-12 rounded-2xl bg-[rgba(201,107,59,.12)]"></div>
+            <div>
+              <p class="text-[12px] tracking-[0.28em] uppercase font-semibold text-[color:var(--faint)]">Model Setup</p>
+              <h2 class="mt-2 text-[38px] font-semibold tracking-[-0.03em]">大模型配置</h2>
+              <p class="mt-2 text-sm leading-6 text-[color:var(--sub)]">为内容理解与摘要生成提供稳定的模型入口。</p>
+            </div>
+          </div>
+
+          <div class="soft mt-5 rounded-[24px] p-5">
+            <div class="flex items-center justify-between gap-3">
+              <span class="chip chip-accent">Inference Pipeline</span>
+              <p class="text-sm text-[color:var(--sub)]">建议先用低温度稳定输出，再逐步调整风格与创造性。</p>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-4">
+              <label>
+                <span class="mb-2 block text-sm font-medium text-[color:var(--sub)]">Provider</span>
+                <div class="input flex items-center justify-between">OpenAI Compatible <span>⌄</span></div>
+              </label>
+              <label>
+                <span class="mb-2 block text-sm font-medium text-[color:var(--sub)]">Model</span>
+                <input class="input" value="deepseek-chat" />
+              </label>
+            </div>
+
+            <label class="mt-4 block">
+              <span class="mb-2 block text-sm font-medium text-[color:var(--sub)]">API Key</span>
+              <input class="input" value="••••••••••••••••••••••••••••••••" />
+            </label>
+
+            <label class="mt-4 block">
+              <span class="mb-2 block text-sm font-medium text-[color:var(--sub)]">Base URL</span>
+              <input class="input" value="https://api.deepseek.com/v1" />
+            </label>
+
+            <div class="mt-4 rounded-[22px] bg-white/45 px-4 py-4">
+              <div class="mb-3 flex items-center justify-between">
+                <span class="text-sm font-medium text-[color:var(--sub)]">Temperature</span>
+                <span class="chip" style="background:rgba(84,115,173,.1);color:#3a5684">0.1</span>
+              </div>
+              <div class="h-2 rounded-full bg-[rgba(110,84,64,.16)] relative">
+                <div class="absolute inset-y-0 left-0 w-[10%] rounded-full bg-[color:var(--accent)]"></div>
+                <div class="absolute top-1/2 left-[10%] h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color:var(--accent)]"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="soft mt-5 rounded-[24px] p-4">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm font-semibold">连接测试</p>
+                <p class="mt-1 text-sm leading-6 text-[color:var(--sub)]">发送测试请求，确认接口、模型与鉴权信息是否可用。</p>
+              </div>
+              <button class="secondary">测试 LLM 连接</button>
+            </div>
+            <div class="mt-4 rounded-2xl px-4 py-3 text-sm font-medium chip-danger" style="display:flex">
+              LLM_API_ERROR: 401
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="space-y-6">
+        <section class="panel rounded-[28px] p-6">
+          <div class="flex items-start gap-4">
+            <div class="h-12 w-12 rounded-2xl bg-[rgba(201,107,59,.12)]"></div>
+            <div>
+              <p class="text-[12px] tracking-[0.28em] uppercase font-semibold text-[color:var(--faint)]">Knowledge Routing</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-[-0.03em]">目标文件夹管理</h2>
+              <p class="mt-2 text-sm leading-6 text-[color:var(--sub)]">常用知识库目录可以预先登记，便于后续扩展路由策略。</p>
+            </div>
+          </div>
+
+          <div class="mt-5 rounded-2xl border border-dashed border-[rgba(110,84,64,.16)] px-4 py-3 text-sm leading-6 text-[color:var(--sub)]">
+            这里维护的是可复用的飞书目录清单。后续如果增加自动分类或 AI 路由，可以直接复用这些目标位点。
+          </div>
+
+          <div class="mt-4 space-y-3">
+            <div class="soft rounded-3xl px-4 py-4 flex items-start justify-between gap-4">
+              <div><p class="text-sm font-semibold">技术文档</p><p class="mt-1 text-xs font-mono text-[color:var(--faint)]">fldcn_tech_xxxxx</p></div>
+              <button class="secondary !px-3 !py-2 text-sm">删除</button>
+            </div>
+            <div class="soft rounded-3xl px-4 py-4 flex items-start justify-between gap-4">
+              <div><p class="text-sm font-semibold">AI 研究</p><p class="mt-1 text-xs font-mono text-[color:var(--faint)]">fldcn_ai_xxxxxx</p></div>
+              <button class="secondary !px-3 !py-2 text-sm">删除</button>
+            </div>
+          </div>
+
+          <div class="soft mt-4 rounded-[24px] p-4">
+            <p class="text-sm font-semibold">新增目标文件夹</p>
+            <div class="mt-3 space-y-3">
+              <input class="input" placeholder="文件夹名称" />
+              <input class="input" placeholder="Folder Token" />
+              <button class="primary w-full">添加文件夹</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel rounded-[28px] p-6">
+          <div class="flex items-start gap-4">
+            <div class="h-12 w-12 rounded-2xl bg-[rgba(201,107,59,.12)]"></div>
+            <div>
+              <p class="text-[12px] tracking-[0.28em] uppercase font-semibold text-[color:var(--faint)]">Capture Behavior</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-[-0.03em]">解析与兜底策略</h2>
+              <p class="mt-2 text-sm leading-6 text-[color:var(--sub)]">控制特殊页面的抓取行为，让产出更加完整、鲁棒。</p>
+            </div>
+          </div>
+          <div class="mt-5 space-y-3">
+            <div class="soft rounded-3xl px-4 py-4 flex items-center justify-between gap-4">
+              <div><p class="text-sm font-semibold">保存 AI 思考过程</p><p class="mt-1 text-sm leading-6 text-[color:var(--sub)]">适用于 DeepSeek R1 等会输出 reasoning 的场景。</p></div>
+              <div class="h-4 w-4 rounded bg-[color:var(--accent)]"></div>
+            </div>
+            <div class="soft rounded-3xl px-4 py-4 flex items-center justify-between gap-4">
+              <div><p class="text-sm font-semibold">截图兜底</p><p class="mt-1 text-sm leading-6 text-[color:var(--sub)]">当正文解析失败时，允许用页面截图保底留存。</p></div>
+              <div class="h-4 w-4 rounded bg-[color:var(--accent)]"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -157,7 +157,7 @@ function popupFrame(state) {
     filter: "url(#softShadow)"
   })}
   ${logo(194, 74, 34)}
-  ${text(220, 70, "Synapse", { size: 17, weight: 800, fill: C.blue900 })}
+  ${text(220, 70, "Mnemra", { size: 17, weight: 800, fill: C.blue900 })}
   ${text(220, 90, "Every conversation, a new connection", { size: 10, fill: C.faint })}
   ${rect(430, 58, 34, 34, { rx: 17, fill: C.blue50, stroke: C.blue100 })}
   ${text(447, 80, "⚙", { size: 15, anchor: "middle", fill: C.blue800 })}
@@ -227,7 +227,7 @@ function optionsPage() {
     ${rect(4, 4, 380, 1112, { rx: 9, fill: "rgba(255,255,255,0.92)", stroke: "rgba(4,44,83,0.08)" })}
     ${line(384, 4, 384, 1116, { stroke: "rgba(4,44,83,0.14)" })}
     ${logo(65, 58, 54)}
-    ${text(108, 52, "Synapse", { size: 23, weight: 900, fill: C.blue900, letterSpacing: 1 })}
+    ${text(108, 52, "Mnemra", { size: 23, weight: 900, fill: C.blue900, letterSpacing: 1 })}
     ${text(108, 76, "Control Center", { size: 17, weight: 500, fill: "#7B8A9F" })}
     ${line(27, 112, 361, 112, { stroke: "rgba(4,44,83,0.10)" })}
 
@@ -291,9 +291,9 @@ function darkHomeHero(x, y, width, height) {
     ${heroGrid(x, y, width, height)}
     ${rect(x + 55, y + 78, 322, 36, { rx: 18, fill: "rgba(255,255,255,0.14)", stroke: "rgba(255,255,255,0.22)" })}
     ${text(x + 72, y + 102, "AI NATIVE KNOWLEDGE MEMORY", { size: 16, weight: 800, fill: "#C4D7EB", letterSpacing: 2 })}
-    ${text(x + 55, y + 230, "Synapse", { size: 98, weight: 900, fill: "#FFFFFF" })}
+    ${text(x + 55, y + 230, "Mnemra", { size: 98, weight: 900, fill: "#FFFFFF" })}
     ${text(x + 55, y + 341, "每一次对话，都是思维的突触", { size: 31, weight: 900, fill: "#E7F2FF" })}
-    ${text(x + 55, y + 402, "Synapse 是你与 AI 之间的记忆桥梁——捕捉每一次有价值的对话，将它们编织", { size: 23, weight: 700, fill: "#DAEBFF" })}
+    ${text(x + 55, y + 402, "Mnemra 是你与 AI 之间的记忆桥梁——捕捉每一次有价值的对话，将它们编织", { size: 23, weight: 700, fill: "#DAEBFF" })}
     ${text(x + 55, y + 434, "成属于你自己的知识神经网络。", { size: 23, weight: 700, fill: "#DAEBFF" })}
     ${rect(x + 55, y + 480, 210, 56, { rx: 9, fill: "#FFFFFF", stroke: "none" })}
     ${text(x + 82, y + 516, "开始配置飞书", { size: 19, weight: 900, fill: C.blue900 })}

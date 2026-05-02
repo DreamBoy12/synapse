@@ -21,7 +21,7 @@ import {
   Trash2
 } from "lucide-react"
 
-import { SynapseMark } from "~components/SynapseMark"
+import { MnemraMark } from "~components/MnemraMark"
 import { FEISHU_OAUTH_SCOPES } from "~lib/constants"
 import { clearSaveHistory, getSaveHistory, storage } from "~lib/storage"
 import {
@@ -37,7 +37,7 @@ import "./style.css"
 
 const FEISHU_APP_CONSOLE_URL = "https://open.feishu.cn/app"
 const BRAND_STORY =
-  "Synapse 是你与 AI 之间的记忆桥梁——捕捉每一次有价值的对话，将它们编织成属于你自己的知识神经网络。"
+  "Mnemra 是你与 AI 之间的记忆桥梁——捕捉每一次有价值的对话，将它们编织成属于你自己的知识神经网络。"
 
 type SettingsSection =
   | "home"
@@ -601,7 +601,7 @@ function Options() {
                 />
               </Field>
               <p className="info-note">
-                未匹配到更合适的目标目录时，Synapse 会把文档保存到默认收件箱。这里支持直接粘贴飞书文件夹链接。
+                未匹配到更合适的目标目录时，Mnemra 会把文档保存到默认收件箱。这里支持直接粘贴飞书文件夹链接。
               </p>
             </div>
 
@@ -733,15 +733,15 @@ function Options() {
         <aside className="admin-sidebar">
           <div className="admin-brand">
             <div className="admin-brand-mark">
-              <SynapseMark size={30} />
+              <MnemraMark size={30} />
             </div>
             <div>
-              <p>Synapse</p>
+              <p>Mnemra</p>
               <span>Control Center</span>
             </div>
           </div>
 
-          <nav className="admin-nav" aria-label="Synapse 设置栏目">
+          <nav className="admin-nav" aria-label="Mnemra 设置栏目">
             {SETTINGS_NAV.map((item) => {
               const Icon = item.icon
               const active = activeSection === item.id
@@ -805,7 +805,7 @@ function HomePanel({
       <section className="home-hero-panel">
         <div className="home-hero-copy">
           <span className="home-badge">AI Native Knowledge Memory</span>
-          <h1>Synapse</h1>
+          <h1>Mnemra</h1>
           <p className="home-slogan">每一次对话，都是思维的突触</p>
           <p className="home-story">{BRAND_STORY}</p>
           <div className="home-actions">
@@ -827,7 +827,7 @@ function HomePanel({
 
         <div className="home-orbit">
           <div className="home-orbit-mark">
-            <SynapseMark size={122} />
+            <MnemraMark size={122} />
           </div>
           <span className="orbit-label orbit-label-top">Capture</span>
           <span className="orbit-label orbit-label-right">Connect</span>

@@ -1,16 +1,16 @@
-# Synapse
+# Mnemra
 
-![Synapse 设置中台](./docs/screenshots/options-page.png)
+![Mnemra 设置中台](./docs/screenshots/options-page.png)
 
 > Every conversation, a new connection in your second brain.
 
-Synapse 是一款面向 AI 对话和网页资料的 Chrome 知识剪藏扩展。它将 ChatGPT、DeepSeek、Gemini 以及普通网页中的有价值内容，一键整理为结构化飞书云文档。
+Mnemra 是一款面向 AI 对话和网页资料的 Chrome 知识剪藏扩展。它将 ChatGPT、DeepSeek、Gemini 以及普通网页中的有价值内容，一键整理为结构化飞书云文档。
 
-**Synapse 是你与 AI 之间的记忆桥梁：捕捉每一次有价值的对话，将它们编织成属于你自己的知识神经网络。**
+**Mnemra 是你与 AI 之间的记忆桥梁：捕捉每一次有价值的对话，将它们编织成属于你自己的知识神经网络。**
 
 ## 产品理念
 
-AI 对话正在成为新的思考界面，但很多高价值内容仍然散落在临时窗口、历史记录和收藏夹里。Synapse 试图解决这件小而长期的问题：让每一次值得留下的 AI 交流，都能进入一个可回看、可检索、可连接的知识系统。
+AI 对话正在成为新的思考界面，但很多高价值内容仍然散落在临时窗口、历史记录和收藏夹里。Mnemra 试图解决这件小而长期的问题：让每一次值得留下的 AI 交流，都能进入一个可回看、可检索、可连接的知识系统。
 
 它不是一个复杂的知识库平台，而是一个轻量的“知识摄入层”：
 
@@ -32,7 +32,7 @@ AI 对话正在成为新的思考界面，但很多高价值内容仍然散落�
 
 ### 普通网页剪藏
 
-对博客、文档、新闻、技术文章等普通网页，Synapse 会使用正文解析策略提取主要内容，并转换为飞书 Block 写入。
+对博客、文档、新闻、技术文章等普通网页，Mnemra 会使用正文解析策略提取主要内容，并转换为飞书 Block 写入。
 
 ### 三种保存模式
 
@@ -68,7 +68,7 @@ AI 对话正在成为新的思考界面，但很多高价值内容仍然散落�
 
 ### 安全与架构
 
-Synapse 采用 BYOK 模式：
+Mnemra 采用 BYOK 模式：
 
 - 大模型 API Key 由用户自己提供。
 - 飞书应用由用户自己创建并授权。
@@ -79,19 +79,19 @@ Synapse 采用 BYOK 模式：
 
 ### 设置中台
 
-![Synapse 设置中台](./docs/screenshots/options-page.png)
+![Mnemra 设置中台](./docs/screenshots/options-page.png)
 
 ### 保存弹窗
 
-![Synapse 保存弹窗](./docs/screenshots/popup-default.png)
+![Mnemra 保存弹窗](./docs/screenshots/popup-default.png)
 
 ### 选择模式
 
-![Synapse 选择模式](./docs/screenshots/selection-mode.png)
+![Mnemra 选择模式](./docs/screenshots/selection-mode.png)
 
 ### 飞书文档效果
 
-![Synapse 飞书文档效果](./docs/screenshots/feishu-document.png)
+![Mnemra 飞书文档效果](./docs/screenshots/feishu-document.png)
 
 ## 快速开始
 
@@ -114,13 +114,13 @@ build/chrome-mv3-prod/
 2. 打开右上角“开发者模式”。
 3. 点击“加载已解压的扩展程序”。
 4. 选择 `build/chrome-mv3-prod/`。
-5. 将 Synapse 固定到浏览器工具栏。
+5. 将 Mnemra 固定到浏览器工具栏。
 
 Edge 用户可访问 `edge://extensions`，加载方式相同。
 
 ## 首次配置
 
-点击浏览器工具栏中的 Synapse 图标，进入设置中台。
+点击浏览器工具栏中的 Mnemra 图标，进入设置中台。
 
 ### 大模型配置
 
@@ -151,13 +151,13 @@ drive:file:upload
 offline_access
 ```
 
-4. 在 Synapse 设置页复制“当前扩展 Redirect URL”。
+4. 在 Mnemra 设置页复制“当前扩展 Redirect URL”。
 5. 到飞书应用后台的“开发配置 > 安全设置”中，将 Redirect URL 加入回调地址白名单。
-6. 回到 Synapse 设置页，填写 App ID、App Secret 和默认收件箱 Folder Token。
+6. 回到 Mnemra 设置页，填写 App ID、App Secret 和默认收件箱 Folder Token。
 7. 点击“连接飞书账号”，完成 OAuth 授权。
 8. 点击“测试飞书连接”，确认授权可用。
 
-如果新增或修改了飞书权限，需要在飞书开放平台重新发布应用，并在 Synapse 中断开后重新连接飞书账号。
+如果新增或修改了飞书权限，需要在飞书开放平台重新发布应用，并在 Mnemra 中断开后重新连接飞书账号。
 
 ### 文件夹管理
 
@@ -168,7 +168,7 @@ offline_access
 | 文件夹名称 | 给 AI 判断用的语义名称，例如“AI 研究”“技术文章”“产品设计” |
 | Folder Token | 飞书文件夹 URL 中的 folder token |
 
-智能保存时，Synapse 会在这些候选文件夹中选择最匹配的目录。无法判断时，会保存到默认收件箱。
+智能保存时，Mnemra 会在这些候选文件夹中选择最匹配的目录。无法判断时，会保存到默认收件箱。
 
 ### 解析策略
 
@@ -183,7 +183,7 @@ offline_access
 ### 保存当前页面
 
 1. 打开 ChatGPT、DeepSeek、Gemini 或任意网页。
-2. 点击 Synapse 扩展图标。
+2. 点击 Mnemra 扩展图标。
 3. 选择“最新一轮”“全量保存”或“选择内容”。
 4. 选择是否智能保存。
 5. 点击保存。
@@ -196,7 +196,7 @@ offline_access
 
 1. 在弹窗中选择“选择”。
 2. 点击“选择内容”。
-3. 鼠标移动到页面中，Synapse 会优先框选整条对话或完整内容块。
+3. 鼠标移动到页面中，Mnemra 会优先框选整条对话或完整内容块。
 4. 点击需要保存的内容块，可多选。
 5. 点击页面底部工具条的“保存选中”。
 
@@ -239,7 +239,7 @@ build/chrome-mv3-prod/
 
 1. 飞书开放平台是否添加了 README 中列出的权限。
 2. 权限变更后是否重新发布应用。
-3. Synapse 是否已经断开并重新连接飞书账号。
+3. Mnemra 是否已经断开并重新连接飞书账号。
 
 ### 保存后找不到文档
 
@@ -255,7 +255,7 @@ build/chrome-mv3-prod/
 
 ### 解析失败怎么办
 
-保持“截图兜底”开启。普通 DOM 提取失败时，Synapse 会尝试保存当前可见区域截图到飞书文档中。
+保持“截图兜底”开启。普通 DOM 提取失败时，Mnemra 会尝试保存当前可见区域截图到飞书文档中。
 
 ### 我的密钥保存在哪里
 
@@ -272,7 +272,7 @@ src/
   popup.tsx          # 扩展弹窗
   options.tsx        # 设置中台
 docs/                # 使用说明、开发文档与截图
-synapse_landing.html # 品牌落地页草稿
+mnemra_landing.html # 品牌落地页草稿
 ```
 
 ## 延伸文档
@@ -290,4 +290,4 @@ synapse_landing.html # 品牌落地页草稿
 
 ---
 
-<p align="center"><sub>Synapse 1.0.0 · 扩展直连飞书 · BYOK · Local-first</sub></p>
+<p align="center"><sub>Mnemra 1.0.0 · 扩展直连飞书 · BYOK · Local-first</sub></p>

@@ -1,4 +1,4 @@
-export const APP_NAME = "Synapse"
+export const APP_NAME = "Mnemra"
 
 export const FEISHU_BASE_URL = "https://open.feishu.cn"
 

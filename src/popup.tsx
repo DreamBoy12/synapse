@@ -11,7 +11,7 @@ import {
   Sparkles
 } from "lucide-react"
 
-import { SynapseMark } from "~components/SynapseMark"
+import { MnemraMark } from "~components/MnemraMark"
 import { storage } from "~lib/storage"
 import {
   DEFAULT_CONFIG,
@@ -259,10 +259,10 @@ function Popup() {
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <div className="brand-mark h-9 w-9">
-              <SynapseMark size={27} />
+              <MnemraMark size={27} />
             </div>
             <div className="min-w-0">
-              <p className="section-title mb-0.5">Synapse</p>
+              <p className="section-title mb-0.5">Mnemra</p>
               <p className="max-w-[210px] text-[11px] font-medium leading-4 text-[color:var(--text-subtle)]">
                 Every conversation, a new connection in your second brain.
               </p>

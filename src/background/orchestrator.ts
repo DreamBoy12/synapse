@@ -362,7 +362,7 @@ async function captureScreenshot(tabId: number): Promise<ScraperResult> {
   const tab = await chrome.tabs.get(tabId)
   const mimeType = getDataUrlMimeType(dataUrl)
   const extension = mimeType === "image/jpeg" ? "jpg" : "png"
-  const fileName = `synapse-screenshot-${new Date()
+  const fileName = `mnemra-screenshot-${new Date()
     .toISOString()
     .replace(/[:.]/g, "-")}.${extension}`
 

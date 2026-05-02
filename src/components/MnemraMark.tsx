@@ -1,9 +1,9 @@
-type SynapseMarkProps = {
+type MnemraMarkProps = {
   size?: number
   className?: string
 }
 
-export function SynapseMark({ size = 32, className }: SynapseMarkProps) {
+export function MnemraMark({ size = 32, className }: MnemraMarkProps) {
   return (
     <svg
       width={size}

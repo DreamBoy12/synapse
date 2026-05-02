@@ -1,8 +1,8 @@
 {
-  "name": "synapse-ai-knowledge-clipper",
-  "displayName": "Synapse",
+  "name": "mnemra-ai-knowledge-clipper",
+  "displayName": "Mnemra",
   "version": "1.0.0",
-  "description": "Synapse captures AI conversations and webpages into a Feishu knowledge base",
+  "description": "Mnemra captures AI conversations and webpages into a Feishu knowledge base",
   "author": "",
   "scripts": {
     "dev": "plasmo dev",

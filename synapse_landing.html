@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synapse · 你的 AI 知识第二大脑</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --blue-900:#042C53;--blue-800:#0C447C;--blue-600:#185FA5;
+    --blue-400:#378ADD;--blue-200:#85B7EB;--blue-100:#B5D4F4;--blue-50:#E6F1FB;
+    --gray-900:#2C2C2A;--gray-600:#5F5E5A;--gray-200:#B4B2A9;--gray-50:#F1EFE8;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--gray-900);background:#fff;line-height:1.7}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 60px;border-bottom:0.5px solid #e8e8e8;position:sticky;top:0;background:#fff;z-index:100}
+  .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .nav-logo span{font-size:18px;font-weight:500;color:var(--blue-800);letter-spacing:1px}
+  nav a.cta{background:var(--blue-800);color:#fff;padding:8px 20px;border-radius:6px;text-decoration:none;font-size:14px;transition:background .2s}
+  nav a.cta:hover{background:var(--blue-600)}
+
+  /* HERO */
+  .hero{text-align:center;padding:100px 60px 80px;background:linear-gradient(180deg,var(--blue-50) 0%,#fff 100%)}
+  .badge{display:inline-block;background:var(--blue-50);color:var(--blue-800);font-size:12px;padding:4px 14px;border-radius:20px;border:0.5px solid var(--blue-100);margin-bottom:28px;letter-spacing:1px}
+  .hero h1{font-size:52px;font-weight:400;color:var(--blue-900);line-height:1.25;letter-spacing:-0.5px;margin-bottom:20px;font-family:Georgia,serif}
+  .hero p{font-size:18px;color:var(--gray-600);max-width:560px;margin:0 auto 40px;line-height:1.8}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:var(--blue-800);color:#fff;padding:13px 28px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:500;transition:background .2s}
+  .btn-primary:hover{background:var(--blue-600)}
+  .btn-secondary{border:1px solid var(--blue-200);color:var(--blue-800);padding:13px 28px;border-radius:8px;text-decoration:none;font-size:15px;transition:all .2s}
+  .btn-secondary:hover{background:var(--blue-50)}
+
+  /* LOGO MARK */
+  .logo-hero{margin:60px auto 0;display:flex;justify-content:center}
+
+  /* PAIN */
+  .pain{background:var(--gray-50);padding:80px 60px;text-align:center}
+  .pain h2{font-size:32px;font-weight:400;color:var(--blue-900);margin-bottom:40px;font-family:Georgia,serif}
+  .pain-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:900px;margin:0 auto}
+  .pain-card{background:#fff;border:0.5px solid #e8e8e8;border-radius:12px;padding:28px;text-align:left}
+  .pain-card p{font-size:15px;color:var(--gray-600);line-height:1.7}
+  .pain-icon{width:32px;height:32px;background:var(--blue-50);border-radius:8px;margin-bottom:16px;display:flex;align-items:center;justify-content:center}
+
+  /* FEATURES */
+  .features{padding:80px 60px;max-width:960px;margin:0 auto}
+  .section-label{font-size:12px;color:var(--blue-400);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+  .features h2{font-size:36px;font-weight:400;color:var(--blue-900);margin-bottom:56px;font-family:Georgia,serif}
+  .feature-list{display:flex;flex-direction:column;gap:48px}
+  .feature-item{display:grid;grid-template-columns:80px 1fr;gap:28px;align-items:start}
+  .feat-num{font-size:40px;font-weight:400;color:var(--blue-100);font-family:Georgia,serif;line-height:1}
+  .feat-body h3{font-size:20px;font-weight:500;color:var(--blue-800);margin-bottom:8px}
+  .feat-body p{font-size:15px;color:var(--gray-600);line-height:1.8}
+
+  /* VALUE */
+  .value{background:var(--blue-900);padding:80px 60px;text-align:center}
+  .value h2{font-size:38px;font-weight:400;color:#fff;font-family:Georgia,serif;margin-bottom:20px;line-height:1.4}
+  .value p{font-size:16px;color:var(--blue-200);max-width:580px;margin:0 auto 48px;line-height:1.8}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:700px;margin:0 auto}
+  .pillar{background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.12);border-radius:10px;padding:24px;text-align:center}
+  .pillar .zh{font-size:18px;color:#fff;font-weight:500;margin-bottom:6px}
+  .pillar .en{font-size:12px;color:var(--blue-200);letter-spacing:1px}
+
+  /* FOOTER */
+  footer{padding:40px 60px;border-top:0.5px solid #e8e8e8;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  footer .brand{font-size:15px;color:var(--blue-800);font-weight:500;letter-spacing:1px}
+  footer p{font-size:13px;color:var(--gray-200)}
+
+  @media(max-width:600px){
+    nav,footer{padding:16px 20px}
+    .hero{padding:60px 24px 48px}
+    .hero h1{font-size:34px}
+    .pain,.features,.value{padding:60px 24px}
+    .feature-item{grid-template-columns:1fr}
+    .feat-num{display:none}
+    .pillars{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="18" stroke="#0C447C" stroke-width="3"/>
+      <circle cx="50" cy="50" r="8" fill="#0C447C"/>
+      <line x1="50" y1="32" x2="50" y2="10" stroke="#0C447C" stroke-width="2.5"/>
+      <circle cx="50" cy="6" r="5" stroke="#378ADD" stroke-width="2" fill="none"/>
+      <line x1="64" y1="41" x2="80" y2="26" stroke="#0C447C" stroke-width="2.5"/>
+      <circle cx="84" cy="22" r="5" stroke="#378ADD" stroke-width="2" fill="none"/>
+      <line x1="64" y1="59" x2="80" y2="74" stroke="#0C447C" stroke-width="2.5"/>
+      <circle cx="84" cy="78" r="5" stroke="#378ADD" stroke-width="2" fill="none"/>
+      <line x1="50" y1="68" x2="50" y2="90" stroke="#0C447C" stroke-width="2.5"/>
+      <circle cx="50" cy="94" r="5" stroke="#378ADD" stroke-width="2" fill="none"/>
+      <line x1="36" y1="41" x2="20" y2="26" stroke="#0C447C" stroke-width="2.5"/>
+      <circle cx="16" cy="22" r="5" stroke="#378ADD" stroke-width="2" fill="none"/>
+      <line x1="36" y1="59" x2="20" y2="74" stroke="#0C447C" stroke-width="2.5"/>
+      <circle cx="16" cy="78" r="5" stroke="#378ADD" stroke-width="2" fill="none"/>
+    </svg>
+    <span>Synapse</span>
+  </a>
+  <a class="cta" href="#">安装插件</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">AI 原生 · 知识管理</div>
+  <h1>每一次对话<br>都是思维的突触</h1>
+  <p>Synapse 自动捕捉你与 AI 的每次对话，将零散的灵感与知识，沉淀为真正属于你的第二大脑。</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#">免费安装 Chrome 插件</a>
+    <a class="btn-secondary" href="#features">了解功能</a>
+  </div>
+  <div class="logo-hero">
+    <svg width="120" height="120" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="18" stroke="#0C447C" stroke-width="2"/>
+      <circle cx="50" cy="50" r="8" fill="#0C447C"/>
+      <line x1="50" y1="32" x2="50" y2="10" stroke="#0C447C" stroke-width="1.8"/>
+      <circle cx="50" cy="6" r="5" stroke="#378ADD" stroke-width="1.5" fill="none"/>
+      <line x1="64" y1="41" x2="80" y2="26" stroke="#0C447C" stroke-width="1.8"/>
+      <circle cx="84" cy="22" r="5" stroke="#378ADD" stroke-width="1.5" fill="none"/>
+      <line x1="64" y1="59" x2="80" y2="74" stroke="#0C447C" stroke-width="1.8"/>
+      <circle cx="84" cy="78" r="5" stroke="#378ADD" stroke-width="1.5" fill="none"/>
+      <line x1="50" y1="68" x2="50" y2="90" stroke="#0C447C" stroke-width="1.8"/>
+      <circle cx="50" cy="94" r="5" stroke="#378ADD" stroke-width="1.5" fill="none"/>
+      <line x1="36" y1="41" x2="20" y2="26" stroke="#0C447C" stroke-width="1.8"/>
+      <circle cx="16" cy="22" r="5" stroke="#378ADD" stroke-width="1.5" fill="none"/>
+      <line x1="36" y1="59" x2="20" y2="74" stroke="#0C447C" stroke-width="1.8"/>
+      <circle cx="16" cy="78" r="5" stroke="#378ADD" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain">
+  <h2>你是否也有这样的经历？</h2>
+  <div class="pain-cards">
+    <div class="pain-card">
+      <div class="pain-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#378ADD" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <p>和 ChatGPT 聊出了一个绝妙的解题思路，关掉标签页就再也找不到了。</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#378ADD" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+      </div>
+      <p>用 DeepSeek 或 Gemini 整理了一份深度分析，却散落在十几个对话窗口里，无法检索。</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#378ADD" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </div>
+      <p>每次与 AI 的交流都像沙滩上的字——浪来了，什么都没了。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-label">核心功能</div>
+  <h2>Synapse 如何工作</h2>
+  <div class="feature-list">
+    <div class="feature-item">
+      <div class="feat-num">①</div>
+      <div class="feat-body">
+        <h3>一键捕捉</h3>
+        <p>浏览任意 AI 对话页面，点击插件图标，精华内容即刻收录。当前深度适配 ChatGPT、DeepSeek、Gemini，也支持普通网页正文抓取。</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feat-num">②</div>
+      <div class="feat-body">
+        <h3>智能整理</h3>
+        <p>自动提取关键洞见，按主题聚类归档。你的知识库会随着使用越来越聪明，告别杂乱的收藏夹。</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feat-num">③</div>
+      <div class="feat-body">
+        <h3>沉淀复利</h3>
+        <p>知识不再是孤岛。Synapse 串联跨对话的相关内容，让每一条信息都能被再次激活。你与 AI 积累的每一次思考，都在为你持续增值。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="value">
+  <h2>你与 AI 对话的价值<br>不该消失在历史记录里</h2>
+  <p>Synapse 相信：真正的智识成长，来自积累与连接。每一次有价值的 AI 对话，都值得被保存、被索引、被重新发现。</p>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="zh">收集</div>
+      <div class="en">Capture</div>
+    </div>
+    <div class="pillar">
+      <div class="zh">连接</div>
+      <div class="en">Connect</div>
+    </div>
+    <div class="pillar">
+      <div class="zh">沉淀</div>
+      <div class="en">Compound</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="brand">Synapse</div>
+  <p>让 AI 对话成为你的智识资产</p>
+  <p style="color:#B4B2A9;font-size:13px">© 2026 Synapse. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

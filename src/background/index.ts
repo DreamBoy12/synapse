@@ -1,8 +1,16 @@
 import { FeishuClient } from "./feishu-client"
-import { runClipWorkflow, testLLMConnection } from "./orchestrator"
+import {
+  runClipWorkflow,
+  runClipWorkflowFromResult,
+  testLLMConnection
+} from "./orchestrator"
 import { clearFeishuAuth, getConfig } from "~lib/storage"
 import type { AppConfig } from "~types/config"
-import type { OrchestratorStatus } from "~types/messages"
+import type {
+  ClipOptions,
+  OrchestratorStatus,
+  ScraperResult
+} from "~types/messages"
 
 export {}
 
@@ -10,6 +18,11 @@ export {}
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === "CLIP") {
     handleClip(message.tabId, message.options)
+    sendResponse({ ok: true })
+  }
+
+  if (message.type === "CLIP_SELECTED_CONTENT") {
+    handleSelectedClip(message.scraperResult, message.options, sender.tab?.id)
     sendResponse({ ok: true })
   }
 
@@ -44,13 +57,9 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 
 async function handleClip(
   tabId: number,
-  options: { mode: "full" | "latest" }
+  options: ClipOptions
 ) {
-  const onStatus = (status: OrchestratorStatus) => {
-    chrome.runtime.sendMessage({ type: "STATUS", status }).catch(() => {
-      // Popup 可能已关闭，忽略错误
-    })
-  }
+  const onStatus = createStatusCallback(tabId)
 
   try {
     await runClipWorkflow(tabId, options, onStatus)
@@ -59,6 +68,45 @@ async function handleClip(
       stage: "error",
       message: err instanceof Error ? err.message : "未知错误"
     })
+  }
+}
+
+async function handleSelectedClip(
+  scraperResult: ScraperResult,
+  options: ClipOptions,
+  tabId?: number
+) {
+  const resolvedTabId = tabId ?? -1
+  const onStatus = createStatusCallback(tabId)
+
+  try {
+    await runClipWorkflowFromResult(
+      resolvedTabId,
+      options,
+      scraperResult,
+      onStatus
+    )
+  } catch (err) {
+    onStatus({
+      stage: "error",
+      message: err instanceof Error ? err.message : "未知错误"
+    })
+  }
+}
+
+function createStatusCallback(tabId?: number) {
+  return (status: OrchestratorStatus) => {
+    chrome.runtime.sendMessage({ type: "STATUS", status }).catch(() => {
+      // Popup 可能已关闭，忽略错误
+    })
+
+    if (typeof tabId === "number" && tabId >= 0) {
+      chrome.tabs
+        .sendMessage(tabId, { type: "SAVE_STATUS", status })
+        .catch(() => {
+          // 内容脚本可能不可用，忽略错误
+        })
+    }
   }
 }
 

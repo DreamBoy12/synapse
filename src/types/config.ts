@@ -23,6 +23,12 @@ export type AppConfig = {
   scraper: {
     saveChatReasoning: boolean
     fallbackToImage: boolean
+    saveSummary: boolean
+  }
+
+  /** 界面显示偏好 */
+  ui: {
+    showStatusText: boolean
   }
 }
 
@@ -32,6 +38,7 @@ export interface FeishuAuth {
   accessTokenExpireAt: number
   refreshToken: string
   refreshTokenExpireAt: number
+  grantedScopes?: string[]
   user: {
     name: string
     openId: string
@@ -41,7 +48,8 @@ export interface FeishuAuth {
 
 export const STORAGE_KEYS = {
   APP_CONFIG: "appConfig",
-  FEISHU_AUTH: "feishu_auth"
+  FEISHU_AUTH: "feishu_auth",
+  SAVE_HISTORY: "save_history"
 } as const
 
 export const DEFAULT_CONFIG: AppConfig = {
@@ -60,6 +68,35 @@ export const DEFAULT_CONFIG: AppConfig = {
   },
   scraper: {
     saveChatReasoning: true,
-    fallbackToImage: true
+    fallbackToImage: true,
+    saveSummary: true
+  },
+  ui: {
+    showStatusText: false
+  }
+}
+
+export function normalizeAppConfig(config?: Partial<AppConfig> | null): AppConfig {
+  return {
+    ...DEFAULT_CONFIG,
+    ...config,
+    llm: {
+      ...DEFAULT_CONFIG.llm,
+      ...config?.llm
+    },
+    feishu: {
+      ...DEFAULT_CONFIG.feishu,
+      ...config?.feishu,
+      targetFolders:
+        config?.feishu?.targetFolders ?? DEFAULT_CONFIG.feishu.targetFolders
+    },
+    scraper: {
+      ...DEFAULT_CONFIG.scraper,
+      ...config?.scraper
+    },
+    ui: {
+      ...DEFAULT_CONFIG.ui,
+      ...config?.ui
+    }
   }
 }

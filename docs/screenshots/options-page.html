@@ -1,260 +1,176 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=1440">
-<title>Options Preview</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-  :root{
-    --bg:#f4efe7;
-    --panel:rgba(255,248,241,.92);
-    --soft:rgba(255,255,255,.56);
-    --line:rgba(79,54,33,.12);
-    --text:#1f1a17;
-    --sub:#6c5c4e;
-    --faint:#9b8b7c;
-    --accent:#c96b3b;
-    --accent-deep:#a95228;
-    --success:#2b7a54;
-    --danger:#ba4c41;
-    --shadow:0 18px 50px rgba(62,41,24,.12);
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0;
-    min-height:100vh;
-    font-family:"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;
-    color:var(--text);
-    background:
-      radial-gradient(circle at top left, rgba(201,107,59,.16), transparent 28%),
-      radial-gradient(circle at top right, rgba(84,115,173,.12), transparent 26%),
-      linear-gradient(180deg, #f7f1e8 0%, #f3ece2 54%, #efe6dc 100%);
-  }
-  .shell{max-width:1380px;margin:0 auto;padding:32px 24px 48px}
-  .panel{
-    background:var(--panel);
-    border:1px solid var(--line);
-    box-shadow:var(--shadow);
-    backdrop-filter:blur(18px);
-  }
-  .soft{
-    background:linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.46));
-    border:1px solid rgba(110,84,64,.08);
-  }
-  .input{
-    width:100%;padding:14px 18px;border-radius:18px;
-    border:1px solid rgba(110,84,64,.14);background:rgba(255,255,255,.66);
-    color:var(--text);outline:none
-  }
-  .chip{
-    display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
-    font-size:12px;font-weight:700
-  }
-  .chip-accent{background:rgba(201,107,59,.1);color:var(--accent-deep)}
-  .chip-success{background:rgba(43,122,84,.1);color:var(--success)}
-  .chip-danger{background:rgba(186,76,65,.1);color:var(--danger)}
-  .primary{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:14px 20px;border:none;border-radius:18px;color:#fff8f4;font-weight:700;
-    background:linear-gradient(135deg, #c96b3b 0%, #a95228 100%);
-    box-shadow:0 16px 28px rgba(169,82,40,.28)
-  }
-  .secondary{
-    display:inline-flex;align-items:center;justify-content:center;
-    padding:12px 18px;border-radius:18px;border:1px solid var(--line);
-    background:rgba(255,255,255,.5);font-weight:600
-  }
-</style>
-</head>
-<body>
-  <main class="shell">
-    <section class="panel rounded-[32px] overflow-hidden p-8">
-      <div class="grid grid-cols-[1.25fr_0.75fr] gap-8">
-        <div>
-          <p class="text-[12px] tracking-[0.28em] uppercase font-semibold text-[color:var(--faint)]">Extension Control Center</p>
-          <h1 class="mt-3 text-6xl leading-[0.95] font-semibold tracking-[-0.04em]">让剪藏配置像工作台一样清晰、可靠、可维护。</h1>
-          <p class="mt-4 max-w-3xl text-[17px] leading-8 text-[color:var(--sub)]">这里统一管理大模型、飞书连接、目标知识库和解析策略。整体布局按“先连接、再落库、再优化行为”的顺序组织，减少配置时的来回跳转。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>options-page</title><style>body{margin:0;background:#f5f7fb;display:grid;place-items:center;min-height:100vh}svg{max-width:100%;height:auto}</style></head><body><?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1120" viewBox="0 0 2048 1120">
+  <defs>
+    <linearGradient id="pageBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6F1FB"/>
+      <stop offset="56%" stop-color="#F7FBFF"/>
+      <stop offset="100%" stop-color="#F1EFE8"/>
+    </linearGradient>
+    <linearGradient id="primary" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C447C"/>
+      <stop offset="100%" stop-color="#185FA5"/>
+    </linearGradient>
+    <linearGradient id="softPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#042C53" flood-opacity="0.12"/>
+    </filter>
+    <filter id="smallShadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#042C53" flood-opacity="0.13"/>
+    </filter>
+    <style>
+      .ui { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: "SFMono-Regular", Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="2048" height="1120" fill="url(#pageBg)"/>
+  
+    <rect x="4" y="4" width="2040" height="1112" rx="9" fill="#F8FBFF" opacity="1" stroke="rgba(4,44,83,0.18)" stroke-width="1"/>
+    <rect x="4" y="4" width="380" height="1112" rx="9" fill="rgba(255,255,255,0.92)" opacity="1" stroke="rgba(4,44,83,0.08)" stroke-width="1"/>
+    <line x1="384" y1="4" x2="384" y2="1116" stroke="rgba(4,44,83,0.14)" stroke-width="1"/>
+    <g>
+    <circle cx="65" cy="58" r="9.72" stroke="#0C447C" stroke-width="1.62" fill="none"/>
+    <circle cx="65" cy="58" r="4.32" fill="#0C447C"/>
+    <line x1="65" y1="48.28" x2="65" y2="36.4" stroke="#0C447C" stroke-width="1.512" stroke-linecap="round"/><circle cx="65" cy="34.239999999999995" r="2.7" stroke="#378ADD" stroke-width="1.35" fill="none"/>
+    <line x1="72.56" y1="53.14" x2="81.2" y2="45.04" stroke="#0C447C" stroke-width="1.512" stroke-linecap="round"/><circle cx="83.36" cy="42.879999999999995" r="2.7" stroke="#378ADD" stroke-width="1.35" fill="none"/>
+    <line x1="72.56" y1="62.86" x2="81.2" y2="70.96000000000001" stroke="#0C447C" stroke-width="1.512" stroke-linecap="round"/><circle cx="83.36" cy="73.12" r="2.7" stroke="#378ADD" stroke-width="1.35" fill="none"/>
+    <line x1="65" y1="67.72" x2="65" y2="79.6" stroke="#0C447C" stroke-width="1.512" stroke-linecap="round"/><circle cx="65" cy="81.76" r="2.7" stroke="#378ADD" stroke-width="1.35" fill="none"/>
+    <line x1="57.44" y1="53.14" x2="48.8" y2="45.04" stroke="#0C447C" stroke-width="1.512" stroke-linecap="round"/><circle cx="46.64" cy="42.879999999999995" r="2.7" stroke="#378ADD" stroke-width="1.35" fill="none"/>
+    <line x1="57.44" y1="62.86" x2="48.8" y2="70.96000000000001" stroke="#0C447C" stroke-width="1.512" stroke-linecap="round"/><circle cx="46.64" cy="73.12" r="2.7" stroke="#378ADD" stroke-width="1.35" fill="none"/>
+  </g>
+    <text class="ui" x="108" y="52" font-size="23" font-weight="900" fill="#042C53" text-anchor="start" opacity="1" letter-spacing="1">Synapse</text>
+    <text class="ui" x="108" y="76" font-size="17" font-weight="500" fill="#7B8A9F" text-anchor="start" opacity="1">Control Center</text>
+    <line x1="27" y1="112" x2="361" y2="112" stroke="rgba(4,44,83,0.10)" stroke-width="1"/>
 
-          <div class="mt-8 flex flex-wrap gap-3">
-            <div class="soft rounded-full px-4 py-3 flex items-center gap-3">
-              <div class="h-9 w-9 rounded-full bg-[rgba(201,107,59,.12)]"></div>
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.22em] text-[color:var(--faint)]">LLM</p>
-                <p class="text-sm font-semibold">deepseek-chat</p>
-              </div>
-            </div>
-            <div class="soft rounded-full px-4 py-3 flex items-center gap-3">
-              <div class="h-9 w-9 rounded-full bg-[rgba(201,107,59,.12)]"></div>
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.22em] text-[color:var(--faint)]">目标文件夹</p>
-                <p class="text-sm font-semibold">3 个</p>
-              </div>
-            </div>
-            <div class="soft rounded-full px-4 py-3 flex items-center gap-3">
-              <div class="h-9 w-9 rounded-full bg-[rgba(201,107,59,.12)]"></div>
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.22em] text-[color:var(--faint)]">默认收件箱</p>
-                <p class="text-sm font-semibold">已配置</p>
-              </div>
-            </div>
-          </div>
-        </div>
+    <rect x="27" y="140" width="335" height="82" rx="9" fill="#0C447C" opacity="1" stroke="#0C447C" stroke-width="1" filter="url(#smallShadow)"/>
+    <text class="ui" x="55" y="191" font-size="24" font-weight="800" fill="#FFFFFF" text-anchor="middle" opacity="1">⌂</text>
+    <text class="ui" x="85" y="178" font-size="21" font-weight="900" fill="#FFFFFF" text-anchor="start" opacity="1">主页</text>
+    <text class="ui" x="85" y="204" font-size="16" font-weight="600" fill="#B7D5F4" text-anchor="start" opacity="1">品牌与配置概览</text>
+    <rect x="27" y="232" width="335" height="82" rx="9" fill="transparent" opacity="1"/>
+    <text class="ui" x="55" y="283" font-size="24" font-weight="800" fill="#666A6D" text-anchor="middle" opacity="1">◷</text>
+    <text class="ui" x="85" y="270" font-size="21" font-weight="900" fill="#555553" text-anchor="start" opacity="1">历史记录</text>
+    <text class="ui" x="85" y="296" font-size="16" font-weight="600" fill="#8897A8" text-anchor="start" opacity="1">保存结果与过程日志</text>
+    <rect x="27" y="322" width="335" height="82" rx="9" fill="transparent" opacity="1"/>
+    <text class="ui" x="55" y="373" font-size="24" font-weight="800" fill="#666A6D" text-anchor="middle" opacity="1">⚙</text>
+    <text class="ui" x="85" y="360" font-size="21" font-weight="900" fill="#555553" text-anchor="start" opacity="1">大模型</text>
+    <text class="ui" x="85" y="386" font-size="16" font-weight="600" fill="#8897A8" text-anchor="start" opacity="1">模型接口与生成参数</text>
+    <rect x="27" y="412" width="335" height="82" rx="9" fill="transparent" opacity="1"/>
+    <text class="ui" x="55" y="463" font-size="24" font-weight="800" fill="#666A6D" text-anchor="middle" opacity="1">◇</text>
+    <text class="ui" x="85" y="450" font-size="21" font-weight="900" fill="#555553" text-anchor="start" opacity="1">飞书配置</text>
+    <text class="ui" x="85" y="476" font-size="16" font-weight="600" fill="#8897A8" text-anchor="start" opacity="1">应用凭据与授权</text>
+    <rect x="27" y="502" width="335" height="82" rx="9" fill="transparent" opacity="1"/>
+    <text class="ui" x="55" y="553" font-size="24" font-weight="800" fill="#666A6D" text-anchor="middle" opacity="1">╘</text>
+    <text class="ui" x="85" y="540" font-size="21" font-weight="900" fill="#555553" text-anchor="start" opacity="1">飞书文件夹管理</text>
+    <text class="ui" x="85" y="566" font-size="16" font-weight="600" fill="#8897A8" text-anchor="start" opacity="1">收件箱与目标目录</text>
+    <rect x="27" y="592" width="335" height="82" rx="9" fill="transparent" opacity="1"/>
+    <text class="ui" x="55" y="643" font-size="24" font-weight="800" fill="#666A6D" text-anchor="middle" opacity="1">▤</text>
+    <text class="ui" x="85" y="630" font-size="21" font-weight="900" fill="#555553" text-anchor="start" opacity="1">解析兜底策略</text>
+    <text class="ui" x="85" y="656" font-size="16" font-weight="600" fill="#8897A8" text-anchor="start" opacity="1">保存内容与状态显示</text>
 
-        <div class="soft rounded-[28px] p-5">
-          <div class="flex items-center justify-between gap-4">
-            <div>
-              <p class="text-[12px] tracking-[0.28em] uppercase font-semibold text-[color:var(--faint)]">Quick Guide</p>
-              <p class="mt-3 text-lg font-semibold">先完成连接，再做路由与兜底。</p>
-            </div>
-            <span class="chip chip-accent">BYOK Ready</span>
-          </div>
-          <div class="mt-5 space-y-3">
-            <div class="soft rounded-3xl px-4 py-4 flex items-start justify-between gap-4">
-              <div><p class="text-sm font-semibold">1. 连接模型</p><p class="mt-1 text-sm leading-6 text-[color:var(--sub)]">填入 OpenAI Compatible 接口、密钥和模型名称。</p></div>
-              <span class="text-[color:var(--faint)]">›</span>
-            </div>
-            <div class="soft rounded-3xl px-4 py-4 flex items-start justify-between gap-4">
-              <div><p class="text-sm font-semibold">2. 连接飞书</p><p class="mt-1 text-sm leading-6 text-[color:var(--sub)]">配置 App ID、App Secret 和默认收件箱 Token。</p></div>
-              <span class="text-[color:var(--faint)]">›</span>
-            </div>
-            <div class="soft rounded-3xl px-4 py-4 flex items-start justify-between gap-4">
-              <div><p class="text-sm font-semibold">3. 设定收纳规则</p><p class="mt-1 text-sm leading-6 text-[color:var(--sub)]">添加常用目标文件夹，再选择需要的解析兜底策略。</p></div>
-              <span class="text-[color:var(--faint)]">›</span>
-            </div>
-          </div>
-          <div class="mt-5 flex items-center gap-3">
-            <button class="primary">保存全部配置</button>
-            <span class="chip chip-success">配置已保存</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    <rect x="27" y="903" width="334" height="190" rx="10" fill="#EAF3FF" opacity="1" stroke="rgba(12,68,124,0.16)" stroke-width="1"/>
+    <text class="ui" x="44" y="936" font-size="16" font-weight="800" fill="#8A98A8" text-anchor="start" opacity="1" letter-spacing="2">SETUP STATUS</text>
+    <rect x="45" y="958" width="299" height="32" rx="16" fill="rgba(70,132,137,0.14)" opacity="1"/>
+    <text class="ui" x="69" y="980" font-size="16" font-weight="900" fill="#2F806A" text-anchor="middle" opacity="1">✓</text>
+    <text class="ui" x="89" y="980" font-size="16" font-weight="900" fill="#2F806A" text-anchor="start" opacity="1">应用凭据</text>
+    <rect x="45" y="1002" width="299" height="32" rx="16" fill="rgba(70,132,137,0.14)" opacity="1"/>
+    <text class="ui" x="69" y="1024" font-size="16" font-weight="900" fill="#2F806A" text-anchor="middle" opacity="1">✓</text>
+    <text class="ui" x="89" y="1024" font-size="16" font-weight="900" fill="#2F806A" text-anchor="start" opacity="1">默认目录</text>
+    <rect x="45" y="1045" width="299" height="32" rx="16" fill="rgba(70,132,137,0.14)" opacity="1"/>
+    <text class="ui" x="69" y="1067" font-size="16" font-weight="900" fill="#2F806A" text-anchor="middle" opacity="1">✓</text>
+    <text class="ui" x="89" y="1067" font-size="16" font-weight="900" fill="#2F806A" text-anchor="start" opacity="1">账号授权</text>
 
-    <section class="mt-6 grid grid-cols-[1.08fr_0.92fr] gap-6">
-      <div class="space-y-6">
-        <section class="panel rounded-[28px] p-6">
-          <div class="flex items-start gap-4">
-            <div class="h-12 w-12 rounded-2xl bg-[rgba(201,107,59,.12)]"></div>
-            <div>
-              <p class="text-[12px] tracking-[0.28em] uppercase font-semibold text-[color:var(--faint)]">Model Setup</p>
-              <h2 class="mt-2 text-[38px] font-semibold tracking-[-0.03em]">大模型配置</h2>
-              <p class="mt-2 text-sm leading-6 text-[color:var(--sub)]">为内容理解与摘要生成提供稳定的模型入口。</p>
-            </div>
-          </div>
+    <g>
+    <rect x="433" y="46" width="1562" height="569" rx="9" fill="#0B4577" opacity="1"/>
+    <linearGradient id="darkHero" x1="433" y1="46" x2="1995" y2="615" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#062F59"/>
+      <stop offset="54%" stop-color="#0D4B82"/>
+      <stop offset="100%" stop-color="#1B65A5"/>
+    </linearGradient>
+    <rect x="433" y="46" width="1562" height="569" rx="9" fill="url(#darkHero)" opacity="1"/>
+    <line x1="491" y1="46" x2="491" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="605" y1="46" x2="605" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="719" y1="46" x2="719" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="833" y1="46" x2="833" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="947" y1="46" x2="947" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="1061" y1="46" x2="1061" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="1175" y1="46" x2="1175" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="1289" y1="46" x2="1289" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="1403" y1="46" x2="1403" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="1517" y1="46" x2="1517" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="1631" y1="46" x2="1631" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="1745" y1="46" x2="1745" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="1859" y1="46" x2="1859" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="1973" y1="46" x2="1973" y2="615" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="433" y1="102" x2="1995" y2="102" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="433" y1="159" x2="1995" y2="159" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="433" y1="216" x2="1995" y2="216" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="433" y1="273" x2="1995" y2="273" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="433" y1="330" x2="1995" y2="330" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="433" y1="387" x2="1995" y2="387" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="433" y1="444" x2="1995" y2="444" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="433" y1="501" x2="1995" y2="501" stroke="rgba(255,255,255,0.055)" stroke-width="1"/><line x1="433" y1="558" x2="1995" y2="558" stroke="rgba(255,255,255,0.055)" stroke-width="1"/>
+    <rect x="488" y="124" width="322" height="36" rx="18" fill="rgba(255,255,255,0.14)" opacity="1" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <text class="ui" x="505" y="148" font-size="16" font-weight="800" fill="#C4D7EB" text-anchor="start" opacity="1" letter-spacing="2">AI NATIVE KNOWLEDGE MEMORY</text>
+    <text class="ui" x="488" y="276" font-size="98" font-weight="900" fill="#FFFFFF" text-anchor="start" opacity="1">Synapse</text>
+    <text class="ui" x="488" y="387" font-size="31" font-weight="900" fill="#E7F2FF" text-anchor="start" opacity="1">每一次对话，都是思维的突触</text>
+    <text class="ui" x="488" y="448" font-size="23" font-weight="700" fill="#DAEBFF" text-anchor="start" opacity="1">Synapse 是你与 AI 之间的记忆桥梁——捕捉每一次有价值的对话，将它们编织</text>
+    <text class="ui" x="488" y="480" font-size="23" font-weight="700" fill="#DAEBFF" text-anchor="start" opacity="1">成属于你自己的知识神经网络。</text>
+    <rect x="488" y="526" width="210" height="56" rx="9" fill="#FFFFFF" opacity="1"/>
+    <text class="ui" x="515" y="562" font-size="19" font-weight="900" fill="#042C53" text-anchor="start" opacity="1">开始配置飞书</text>
+    <text class="ui" x="665" y="562" font-size="30" font-weight="900" fill="#042C53" text-anchor="middle" opacity="1">›</text>
+    <rect x="719" y="526" width="140" height="56" rx="9" fill="rgba(255,255,255,0.10)" opacity="1" stroke="rgba(255,255,255,0.30)" stroke-width="1"/>
+    <text class="ui" x="789" y="562" font-size="19" font-weight="900" fill="#FFFFFF" text-anchor="middle" opacity="1">配置大模型</text>
+    <g>
+    <circle cx="1595" cy="332" r="194" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+    <circle cx="1595" cy="332" r="142" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+    <circle cx="1595" cy="332" r="108" fill="rgba(255,255,255,0.13)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+    <rect x="1545" y="155" width="100" height="36" rx="18" fill="rgba(255,255,255,0.16)" opacity="1" stroke="rgba(255,255,255,0.24)" stroke-width="1"/>
+    <text class="ui" x="1595" y="179" font-size="16" font-weight="900" fill="#FFFFFF" text-anchor="middle" opacity="1">Capture</text>
+    <rect x="1799" y="314" width="100" height="36" rx="18" fill="rgba(255,255,255,0.16)" opacity="1" stroke="rgba(255,255,255,0.24)" stroke-width="1"/>
+    <text class="ui" x="1849" y="338" font-size="16" font-weight="900" fill="#FFFFFF" text-anchor="middle" opacity="1">Connect</text>
+    <rect x="1535" y="478" width="120" height="36" rx="18" fill="rgba(255,255,255,0.16)" opacity="1" stroke="rgba(255,255,255,0.24)" stroke-width="1"/>
+    <text class="ui" x="1595" y="502" font-size="16" font-weight="900" fill="#FFFFFF" text-anchor="middle" opacity="1">Compound</text>
+    <g>
+    <line x1="1595" y1="304" x2="1595" y2="260" stroke="#FFFFFF" stroke-width="6"/><circle cx="1595" cy="260" r="9" fill="#2F7FCE" stroke="#73B8FF" stroke-width="4"/>
+    <line x1="1623" y1="314" x2="1653" y2="284" stroke="#FFFFFF" stroke-width="6"/><circle cx="1653" cy="284" r="9" fill="#2F7FCE" stroke="#73B8FF" stroke-width="4"/>
+    <line x1="1623" y1="350" x2="1653" y2="380" stroke="#FFFFFF" stroke-width="6"/><circle cx="1653" cy="380" r="9" fill="#2F7FCE" stroke="#73B8FF" stroke-width="4"/>
+    <line x1="1595" y1="360" x2="1595" y2="404" stroke="#FFFFFF" stroke-width="6"/><circle cx="1595" cy="404" r="9" fill="#2F7FCE" stroke="#73B8FF" stroke-width="4"/>
+    <line x1="1567" y1="314" x2="1537" y2="284" stroke="#FFFFFF" stroke-width="6"/><circle cx="1537" cy="284" r="9" fill="#2F7FCE" stroke="#73B8FF" stroke-width="4"/>
+    <line x1="1567" y1="350" x2="1537" y2="380" stroke="#FFFFFF" stroke-width="6"/><circle cx="1537" cy="380" r="9" fill="#2F7FCE" stroke="#73B8FF" stroke-width="4"/>
+    <circle cx="1595" cy="332" r="30" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+    <circle cx="1595" cy="332" r="15" fill="#E6F1FB"/>
+  </g>
+  </g>
+  </g>
 
-          <div class="soft mt-5 rounded-[24px] p-5">
-            <div class="flex items-center justify-between gap-3">
-              <span class="chip chip-accent">Inference Pipeline</span>
-              <p class="text-sm text-[color:var(--sub)]">建议先用低温度稳定输出，再逐步调整风格与创造性。</p>
-            </div>
+    <rect x="433" y="643" width="510" height="200" rx="9" fill="#FFFFFF" opacity="1" stroke="rgba(4,44,83,0.12)" stroke-width="1" filter="url(#smallShadow)"/>
+    <text class="ui" x="463" y="709" font-size="33" font-weight="900" fill="#B5D4F4" text-anchor="start" opacity="1">01</text>
+    <text class="ui" x="525" y="702" font-size="29" font-weight="900" fill="#042C53" text-anchor="start" opacity="1">收集</text>
+    <text class="ui" x="525" y="729" font-size="15" font-weight="900" fill="#8A98A8" text-anchor="start" opacity="1" letter-spacing="1.5">CAPTURE</text>
+    <text class="ui" x="525" y="772" font-size="19" font-weight="600" fill="#5F5E5A" text-anchor="start" opacity="1">从 AI 对话页捕捉有价值的问答、推理过程和</text>
+    <text class="ui" x="525" y="803" font-size="19" font-weight="600" fill="#5F5E5A" text-anchor="start" opacity="1">网页正文。</text>
+    <rect x="960" y="643" width="510" height="200" rx="9" fill="#FFFFFF" opacity="1" stroke="rgba(4,44,83,0.12)" stroke-width="1" filter="url(#smallShadow)"/>
+    <text class="ui" x="990" y="709" font-size="33" font-weight="900" fill="#B5D4F4" text-anchor="start" opacity="1">02</text>
+    <text class="ui" x="1052" y="702" font-size="29" font-weight="900" fill="#042C53" text-anchor="start" opacity="1">连接</text>
+    <text class="ui" x="1052" y="729" font-size="15" font-weight="900" fill="#8A98A8" text-anchor="start" opacity="1" letter-spacing="1.5">CONNECT</text>
+    <text class="ui" x="1052" y="772" font-size="19" font-weight="600" fill="#5F5E5A" text-anchor="start" opacity="1">用模型生成标题、摘要和路由判断，连接到合</text>
+    <text class="ui" x="1052" y="803" font-size="19" font-weight="600" fill="#5F5E5A" text-anchor="start" opacity="1">适的飞书目录。</text>
+    <rect x="1486" y="643" width="510" height="200" rx="9" fill="#FFFFFF" opacity="1" stroke="rgba(4,44,83,0.12)" stroke-width="1" filter="url(#smallShadow)"/>
+    <text class="ui" x="1516" y="709" font-size="33" font-weight="900" fill="#B5D4F4" text-anchor="start" opacity="1">03</text>
+    <text class="ui" x="1578" y="702" font-size="29" font-weight="900" fill="#042C53" text-anchor="start" opacity="1">沉淀</text>
+    <text class="ui" x="1578" y="729" font-size="15" font-weight="900" fill="#8A98A8" text-anchor="start" opacity="1" letter-spacing="1.5">COMPOUND</text>
+    <text class="ui" x="1578" y="772" font-size="19" font-weight="600" fill="#5F5E5A" text-anchor="start" opacity="1">把一次次对话变成可检索、可复用、持续增长</text>
+    <text class="ui" x="1578" y="803" font-size="19" font-weight="600" fill="#5F5E5A" text-anchor="start" opacity="1">的知识资产。</text>
 
-            <div class="mt-5 grid grid-cols-2 gap-4">
-              <label>
-                <span class="mb-2 block text-sm font-medium text-[color:var(--sub)]">Provider</span>
-                <div class="input flex items-center justify-between">OpenAI Compatible <span>⌄</span></div>
-              </label>
-              <label>
-                <span class="mb-2 block text-sm font-medium text-[color:var(--sub)]">Model</span>
-                <input class="input" value="deepseek-chat" />
-              </label>
-            </div>
-
-            <label class="mt-4 block">
-              <span class="mb-2 block text-sm font-medium text-[color:var(--sub)]">API Key</span>
-              <input class="input" value="••••••••••••••••••••••••••••••••" />
-            </label>
-
-            <label class="mt-4 block">
-              <span class="mb-2 block text-sm font-medium text-[color:var(--sub)]">Base URL</span>
-              <input class="input" value="https://api.deepseek.com/v1" />
-            </label>
-
-            <div class="mt-4 rounded-[22px] bg-white/45 px-4 py-4">
-              <div class="mb-3 flex items-center justify-between">
-                <span class="text-sm font-medium text-[color:var(--sub)]">Temperature</span>
-                <span class="chip" style="background:rgba(84,115,173,.1);color:#3a5684">0.1</span>
-              </div>
-              <div class="h-2 rounded-full bg-[rgba(110,84,64,.16)] relative">
-                <div class="absolute inset-y-0 left-0 w-[10%] rounded-full bg-[color:var(--accent)]"></div>
-                <div class="absolute top-1/2 left-[10%] h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color:var(--accent)]"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="soft mt-5 rounded-[24px] p-4">
-            <div class="flex items-center justify-between gap-4">
-              <div>
-                <p class="text-sm font-semibold">连接测试</p>
-                <p class="mt-1 text-sm leading-6 text-[color:var(--sub)]">发送测试请求，确认接口、模型与鉴权信息是否可用。</p>
-              </div>
-              <button class="secondary">测试 LLM 连接</button>
-            </div>
-            <div class="mt-4 rounded-2xl px-4 py-3 text-sm font-medium chip-danger" style="display:flex">
-              LLM_API_ERROR: 401
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div class="space-y-6">
-        <section class="panel rounded-[28px] p-6">
-          <div class="flex items-start gap-4">
-            <div class="h-12 w-12 rounded-2xl bg-[rgba(201,107,59,.12)]"></div>
-            <div>
-              <p class="text-[12px] tracking-[0.28em] uppercase font-semibold text-[color:var(--faint)]">Knowledge Routing</p>
-              <h2 class="mt-2 text-3xl font-semibold tracking-[-0.03em]">目标文件夹管理</h2>
-              <p class="mt-2 text-sm leading-6 text-[color:var(--sub)]">常用知识库目录可以预先登记，便于后续扩展路由策略。</p>
-            </div>
-          </div>
-
-          <div class="mt-5 rounded-2xl border border-dashed border-[rgba(110,84,64,.16)] px-4 py-3 text-sm leading-6 text-[color:var(--sub)]">
-            这里维护的是可复用的飞书目录清单。后续如果增加自动分类或 AI 路由，可以直接复用这些目标位点。
-          </div>
-
-          <div class="mt-4 space-y-3">
-            <div class="soft rounded-3xl px-4 py-4 flex items-start justify-between gap-4">
-              <div><p class="text-sm font-semibold">技术文档</p><p class="mt-1 text-xs font-mono text-[color:var(--faint)]">fldcn_tech_xxxxx</p></div>
-              <button class="secondary !px-3 !py-2 text-sm">删除</button>
-            </div>
-            <div class="soft rounded-3xl px-4 py-4 flex items-start justify-between gap-4">
-              <div><p class="text-sm font-semibold">AI 研究</p><p class="mt-1 text-xs font-mono text-[color:var(--faint)]">fldcn_ai_xxxxxx</p></div>
-              <button class="secondary !px-3 !py-2 text-sm">删除</button>
-            </div>
-          </div>
-
-          <div class="soft mt-4 rounded-[24px] p-4">
-            <p class="text-sm font-semibold">新增目标文件夹</p>
-            <div class="mt-3 space-y-3">
-              <input class="input" placeholder="文件夹名称" />
-              <input class="input" placeholder="Folder Token" />
-              <button class="primary w-full">添加文件夹</button>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel rounded-[28px] p-6">
-          <div class="flex items-start gap-4">
-            <div class="h-12 w-12 rounded-2xl bg-[rgba(201,107,59,.12)]"></div>
-            <div>
-              <p class="text-[12px] tracking-[0.28em] uppercase font-semibold text-[color:var(--faint)]">Capture Behavior</p>
-              <h2 class="mt-2 text-3xl font-semibold tracking-[-0.03em]">解析与兜底策略</h2>
-              <p class="mt-2 text-sm leading-6 text-[color:var(--sub)]">控制特殊页面的抓取行为，让产出更加完整、鲁棒。</p>
-            </div>
-          </div>
-          <div class="mt-5 space-y-3">
-            <div class="soft rounded-3xl px-4 py-4 flex items-center justify-between gap-4">
-              <div><p class="text-sm font-semibold">保存 AI 思考过程</p><p class="mt-1 text-sm leading-6 text-[color:var(--sub)]">适用于 DeepSeek R1 等会输出 reasoning 的场景。</p></div>
-              <div class="h-4 w-4 rounded bg-[color:var(--accent)]"></div>
-            </div>
-            <div class="soft rounded-3xl px-4 py-4 flex items-center justify-between gap-4">
-              <div><p class="text-sm font-semibold">截图兜底</p><p class="mt-1 text-sm leading-6 text-[color:var(--sub)]">当正文解析失败时，允许用页面截图保底留存。</p></div>
-              <div class="h-4 w-4 rounded bg-[color:var(--accent)]"></div>
-            </div>
-          </div>
-        </section>
-      </div>
-    </section>
-  </main>
-</body>
-</html>
+    <rect x="433" y="871" width="1562" height="236" rx="10" fill="#FFFFFF" opacity="1" stroke="rgba(4,44,83,0.12)" stroke-width="1" filter="url(#smallShadow)"/>
+    <text class="ui" x="462" y="916" font-size="17" font-weight="800" fill="#8A98A8" text-anchor="start" opacity="1" letter-spacing="1.6">CURRENT SNAPSHOT</text>
+    <text class="ui" x="462" y="962" font-size="29" font-weight="900" fill="#2C2C2A" text-anchor="start" opacity="1">当前配置概览</text>
+    <rect x="462" y="992" width="264" height="84" rx="9" fill="#FFFFFF" opacity="1" stroke="rgba(4,44,83,0.12)" stroke-width="1"/>
+    <rect x="482" y="1013" width="42" height="42" rx="10" fill="#E6F1FB" opacity="1"/>
+    <text class="ui" x="503" y="1042" font-size="20" font-weight="900" fill="#0C447C" text-anchor="middle" opacity="1">⚙</text>
+    <text class="ui" x="544" y="1026" font-size="15" font-weight="800" fill="#8A98A8" text-anchor="start" opacity="1">模型</text>
+    <text class="ui" x="544" y="1052" font-size="20" font-weight="900" fill="#2C2C2A" text-anchor="start" opacity="1">deepseek-v4-pro</text>
+    <rect x="744" y="992" width="202" height="84" rx="9" fill="#FFFFFF" opacity="1" stroke="rgba(4,44,83,0.12)" stroke-width="1"/>
+    <rect x="764" y="1013" width="42" height="42" rx="10" fill="#E6F1FB" opacity="1"/>
+    <text class="ui" x="785" y="1042" font-size="20" font-weight="900" fill="#0C447C" text-anchor="middle" opacity="1">◇</text>
+    <text class="ui" x="826" y="1026" font-size="15" font-weight="800" fill="#8A98A8" text-anchor="start" opacity="1">飞书授权</text>
+    <text class="ui" x="826" y="1052" font-size="20" font-weight="900" fill="#2C2C2A" text-anchor="start" opacity="1">已连接</text>
+    <rect x="962" y="992" width="202" height="84" rx="9" fill="#FFFFFF" opacity="1" stroke="rgba(4,44,83,0.12)" stroke-width="1"/>
+    <rect x="982" y="1013" width="42" height="42" rx="10" fill="#E6F1FB" opacity="1"/>
+    <text class="ui" x="1003" y="1042" font-size="20" font-weight="900" fill="#0C447C" text-anchor="middle" opacity="1">╘</text>
+    <text class="ui" x="1044" y="1026" font-size="15" font-weight="800" fill="#8A98A8" text-anchor="start" opacity="1">目标目录</text>
+    <text class="ui" x="1044" y="1052" font-size="20" font-weight="900" fill="#2C2C2A" text-anchor="start" opacity="1">0 个</text>
+    <rect x="1182" y="992" width="202" height="84" rx="9" fill="#FFFFFF" opacity="1" stroke="rgba(4,44,83,0.12)" stroke-width="1"/>
+    <rect x="1202" y="1013" width="42" height="42" rx="10" fill="#E6F1FB" opacity="1"/>
+    <text class="ui" x="1223" y="1042" font-size="20" font-weight="900" fill="#0C447C" text-anchor="middle" opacity="1">▤</text>
+    <text class="ui" x="1264" y="1026" font-size="15" font-weight="800" fill="#8A98A8" text-anchor="start" opacity="1">摘要保存</text>
+    <text class="ui" x="1264" y="1052" font-size="20" font-weight="900" fill="#2C2C2A" text-anchor="start" opacity="1">已关闭</text>
+    <rect x="1402" y="992" width="202" height="84" rx="9" fill="#FFFFFF" opacity="1" stroke="rgba(4,44,83,0.12)" stroke-width="1"/>
+    <rect x="1422" y="1013" width="42" height="42" rx="10" fill="#E6F1FB" opacity="1"/>
+    <text class="ui" x="1443" y="1042" font-size="20" font-weight="900" fill="#0C447C" text-anchor="middle" opacity="1">◷</text>
+    <text class="ui" x="1484" y="1026" font-size="15" font-weight="800" fill="#8A98A8" text-anchor="start" opacity="1">历史记录</text>
+    <text class="ui" x="1484" y="1052" font-size="20" font-weight="900" fill="#2C2C2A" text-anchor="start" opacity="1">13 条</text>
+    <line x1="462" y1="1098" x2="1966" y2="1098" stroke="rgba(4,44,83,0.10)" stroke-width="1"/>
+  
+</svg></body></html>

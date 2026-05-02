@@ -14,6 +14,12 @@ const TOKEN_EXPIRE_BUFFER = 60_000
 const PORT = Number(process.env.PORT || 8787)
 const FEISHU_APP_ID = process.env.FEISHU_APP_ID?.trim()
 const FEISHU_APP_SECRET = process.env.FEISHU_APP_SECRET?.trim()
+const FEISHU_OAUTH_SCOPES = [
+  "docx:document",
+  "docx:document:create",
+  "docx:document:write_only",
+  "offline_access"
+]
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const sessionStore = new JsonSessionStore(
@@ -57,6 +63,7 @@ const server = http.createServer(async (request, response) => {
       const authUrl = new URL(`${FEISHU_BASE_URL}/open-apis/authen/v1/index`)
       authUrl.searchParams.set("redirect_uri", redirectUri)
       authUrl.searchParams.set("app_id", FEISHU_APP_ID)
+      authUrl.searchParams.set("scope", FEISHU_OAUTH_SCOPES.join(" "))
 
       const state = url.searchParams.get("state")?.trim()
       if (state) {
@@ -98,6 +105,17 @@ const server = http.createServer(async (request, response) => {
 
     if (request.method === "POST" && url.pathname === "/api/feishu/test-connection") {
       const session = await requireAuthorizedSession(request)
+      if (
+        session.grantedScopes &&
+        session.grantedScopes.length > 0 &&
+        !hasDocumentWriteScopes(session.grantedScopes)
+      ) {
+        throw new HttpError(
+          403,
+          `当前飞书授权缺少文档写入权限，请断开后重新连接飞书账号。已授权：${session.grantedScopes.join("、")}`
+        )
+      }
+
       sendJson(response, 200, {
         message: `飞书账号已连接：${session.user.name}`,
         user: session.user
@@ -173,6 +191,13 @@ async function exchangeCodeForSession(code) {
     },
     { withEnvelopeData: true }
   )
+  const grantedScopes = parseScopeList(tokenData.scope)
+  if (grantedScopes.length > 0 && !hasDocumentWriteScopes(grantedScopes)) {
+    throw new HttpError(
+      403,
+      `飞书授权未包含文档写入权限。已授权：${grantedScopes.join("、")}；需要：${FEISHU_OAUTH_SCOPES.join("、")}。请确认应用已发布最新权限后重新授权。`
+    )
+  }
 
   return createSessionFromTokenPayload(tokenData)
 }
@@ -232,9 +257,15 @@ async function ensureUserAccessToken(session) {
     { withEnvelopeData: true }
   )
 
+  const refreshedSession = createSessionFromTokenPayload(tokenData)
+
   return {
     ...session,
-    ...createSessionFromTokenPayload(tokenData),
+    ...refreshedSession,
+    grantedScopes:
+      refreshedSession.grantedScopes.length > 0
+        ? refreshedSession.grantedScopes
+        : session.grantedScopes,
     createdAt: session.createdAt
   }
 }
@@ -245,6 +276,7 @@ function createSessionFromTokenPayload(tokenData) {
     refreshToken: tokenData.refresh_token,
     accessTokenExpireAt: Date.now() + tokenData.expires_in * 1000,
     refreshTokenExpireAt: Date.now() + tokenData.refresh_expires_in * 1000,
+    grantedScopes: parseScopeList(tokenData.scope),
     user: {
       name: tokenData.name,
       openId: tokenData.open_id,
@@ -287,6 +319,8 @@ async function getAppAccessToken() {
 }
 
 async function createDocumentForUser(session, folderToken, title, markdown) {
+  const normalizedTitle = normalizeTitle(title)
+  const normalizedFolderToken = normalizeFolderToken(folderToken)
   const createRes = await feishuRequest(
     "/open-apis/docx/v1/documents",
     {
@@ -295,17 +329,19 @@ async function createDocumentForUser(session, folderToken, title, markdown) {
         Authorization: `Bearer ${session.accessToken}`
       },
       body: JSON.stringify({
-        folder_token: folderToken,
-        title
+        ...(normalizedFolderToken
+          ? { folder_token: normalizedFolderToken }
+          : {}),
+        title: normalizedTitle
       })
     },
     { withEnvelopeData: true }
   )
 
   const documentId = createRes.document?.document_id
-  const documentUrl = createRes.document?.url
+  const documentUrl = createRes.document?.url ?? buildDocumentUrl(documentId)
 
-  if (!documentId || !documentUrl) {
+  if (!documentId) {
     throw new HttpError(502, "飞书返回的文档信息不完整")
   }
 
@@ -314,7 +350,7 @@ async function createDocumentForUser(session, folderToken, title, markdown) {
   for (let i = 0; i < blocks.length; i += FEISHU_BLOCK_BATCH_SIZE) {
     const batch = blocks.slice(i, i + FEISHU_BLOCK_BATCH_SIZE)
     await feishuRequest(
-      `/open-apis/docx/v1/documents/${documentId}/blocks/${documentId}/children`,
+      `/open-apis/docx/v1/documents/${documentId}/blocks/${documentId}/children?document_revision_id=-1`,
       {
         method: "POST",
         headers: {
@@ -398,6 +434,25 @@ function formatFeishuError(payload, rawText) {
       return "服务端飞书应用缺少必要权限，请在飞书开放平台补齐权限并重新发布应用。"
     }
 
+    if (
+      code === 99991679 ||
+      (/Unauthorized/i.test(msg) && /privileges|用户授权/i.test(msg))
+    ) {
+      const scopes = extractScopes(msg)
+      const scopeText =
+        scopes.length > 0 ? scopes.join("、") : FEISHU_OAUTH_SCOPES.join("、")
+      return `当前飞书账号尚未授权文档权限：${scopeText}。请先在飞书开放平台为应用添加权限并发布版本，然后断开并重新连接飞书账号。`
+    }
+
+    if (/field validation failed/i.test(msg)) {
+      const violations = readFieldViolations(payload)
+      if (violations.length > 0) {
+        return `飞书接口字段校验失败：${violations.join("；")}`
+      }
+
+      return "飞书接口字段校验失败：请检查文档标题、Folder Token 或写入内容格式。"
+    }
+
     if (typeof msg === "string" && msg) {
       return `飞书接口报错：${msg}`
     }
@@ -418,6 +473,26 @@ function extractScopes(message) {
     .filter(Boolean)
 }
 
+function parseScopeList(scope) {
+  if (!scope) {
+    return []
+  }
+
+  return scope
+    .split(/[\s,]+/)
+    .map((item) => item.trim())
+    .filter(Boolean)
+}
+
+function hasDocumentWriteScopes(scopes) {
+  const scopeSet = new Set(scopes)
+  return (
+    scopeSet.has("docx:document") ||
+    (scopeSet.has("docx:document:create") &&
+      scopeSet.has("docx:document:write_only"))
+  )
+}
+
 function readHelpDescriptions(payload) {
   const helps = payload?.error?.helps
   if (!Array.isArray(helps)) {
@@ -429,6 +504,27 @@ function readHelpDescriptions(payload) {
       item && typeof item === "object" ? item.description : undefined
     )
     .filter((value) => typeof value === "string")
+}
+
+function readFieldViolations(payload) {
+  const candidates = [
+    payload?.field_violations,
+    payload?.error?.field_violations,
+    payload?.error?.details
+  ]
+
+  return candidates
+    .flatMap((candidate) => (Array.isArray(candidate) ? candidate : []))
+    .map((item) => {
+      if (!item || typeof item !== "object") {
+        return null
+      }
+
+      const field = item.field || item.field_path || "字段"
+      const description = item.description || item.message || "不符合飞书要求"
+      return `${field} ${description}`
+    })
+    .filter(Boolean)
 }
 
 function safeJsonParse(value) {
@@ -446,6 +542,21 @@ function snippet(value) {
   }
 
   return `, body=${normalized.slice(0, 140)}`
+}
+
+function normalizeTitle(title) {
+  const normalized = title.replace(/[\\/:*?"<>|]/g, "").trim()
+  return normalized.slice(0, 800) || "未命名文档"
+}
+
+function buildDocumentUrl(documentId) {
+  return documentId ? `https://www.feishu.cn/docx/${documentId}` : ""
+}
+
+function normalizeFolderToken(folderToken) {
+  const value = folderToken.trim()
+  const match = value.match(/fld[a-zA-Z0-9_-]{8,}/)
+  return match?.[0] ?? value
 }
 
 async function readJsonBody(request) {

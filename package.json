@@ -1,8 +1,8 @@
 {
-  "name": "web-to-feishu-clipper",
-  "displayName": "AI 知识库剪藏助手",
+  "name": "synapse-ai-knowledge-clipper",
+  "displayName": "Synapse",
   "version": "1.0.0",
-  "description": "BYOK AI-driven web clipper to Feishu knowledge base",
+  "description": "Synapse captures AI conversations and webpages into a Feishu knowledge base",
   "author": "",
   "scripts": {
     "dev": "plasmo dev",
